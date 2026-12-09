@@ -1,0 +1,211 @@
+{
+	"methods": [
+		{
+			"name": "eth_blockNumber",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_call",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_chainId",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_estimateGas",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_feeHistory",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_gasPrice",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getBalance",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getBlockByHash",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getBlockByNumber",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getBlockReceipts",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getCode",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getProof",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getStorageAt",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getTransactionByBlockHashAndIndex",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getTransactionByBlockNumberAndIndex",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getTransactionByHash",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getTransactionCount",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_getTransactionReceipt",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_maxPriorityFeePerGas",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_protocolVersion",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_sendRawTransaction",
+			"tier": "permissioned",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "eth_syncing",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"name": "net_version",
+			"tier": "open",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		}
+	]
+}

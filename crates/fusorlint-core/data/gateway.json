@@ -1,0 +1,57 @@
+{
+	"keyFormat": {
+		"form": "fk_<keyId>.<secret>",
+		"prefix": "fk_",
+		"separator": ".",
+		"evidence": {
+			"tag": "docs",
+			"date": "2026-11-30",
+			"source": "Quant documentation (docs.overledger.dev): Authentication"
+		}
+	},
+	"keyAlphabet": {
+		"parts": ["keyId", "secret"],
+		"characters": "letters, digits, `_` and `-`",
+		"pattern": "^[A-Za-z0-9_-]+$",
+		"evidence": {
+			"tag": "inference",
+			"date": "2026-11-30",
+			"source": "Assumed by this package",
+			"assumed": true
+		}
+	},
+	"rpcPath": {
+		"path": "/rpc/<apiKey>",
+		"evidence": {
+			"tag": "docs",
+			"date": "2026-11-30",
+			"source": "Quant documentation (docs.overledger.dev): Authentication"
+		}
+	},
+	"rateLimit": {
+		"defaultRequestsPerMinute": 300,
+		"headers": ["Retry-After", "X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset"],
+		"evidence": {
+			"tag": "docs",
+			"date": "2026-11-30",
+			"source": "Quant documentation (docs.overledger.dev): Authentication"
+		}
+	},
+	"keyExpiry": {
+		"expires": "only if an expiry was set",
+		"evidence": {
+			"tag": "docs",
+			"date": "2026-11-30",
+			"source": "Quant documentation (docs.overledger.dev): Authentication"
+		}
+	},
+	"health": {
+		"request": "GET /health",
+		"healthy": { "httpStatus": 200, "status": "ok" },
+		"evidence": {
+			"tag": "docs",
+			"date": "2026-11-30",
+			"source": "Quant documentation (docs.overledger.dev): Liveness check"
+		}
+	}
+}

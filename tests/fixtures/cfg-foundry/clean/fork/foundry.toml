@@ -1,0 +1,32 @@
+# Local nodes.
+[profile.default]
+eth_rpc_url = "http://localhost:8545"
+
+[profile.loopback]
+eth_rpc_url = "http://127.0.0.1:8545/"
+
+[profile.any]
+eth_rpc_url = "http://0.0.0.0:8545"
+
+[profile.six]
+eth_rpc_url = "http://[::1]:8545"
+
+[profile.docker]
+eth_rpc_url = "http://host.docker.internal:8545"
+
+# fork_url is a command-line flag, not a setting of the file.
+[profile.flag]
+fork_url = "https://eth.example/rpc"
+
+[profile.empty]
+eth_rpc_url = ""
+
+# Tables that are not profiles.
+[fmt]
+eth_rpc_url = "https://eth.example/rpc"
+
+[profile.default.fuzz]
+runs = 256
+
+[rpc_endpoints]
+mainnet = "https://eth.example/rpc"

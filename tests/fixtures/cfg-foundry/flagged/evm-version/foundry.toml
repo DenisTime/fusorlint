@@ -1,0 +1,15 @@
+profile.dotted.evm_version = "osaka"
+
+[profile.default]
+solc = "0.8.28"
+evm_version = "cancun"
+
+[profile.upper]
+evm_version = "Shanghai"
+
+[profile.inline]
+optimizer = true
+fuzz = { runs = 256 }
+
+[profile.later]
+evm_version = 'PRAGUE'

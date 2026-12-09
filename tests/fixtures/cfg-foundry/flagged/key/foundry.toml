@@ -1,0 +1,10 @@
+[profile.default]
+src = "src"
+
+# Old endpoint: https://gateway.example/rpc/fk_canary0000000000.AbCdEfGh12345678
+
+[rpc_endpoints]
+fusion = "https://gateway.example/rpc/fk_canary0000000000.AbCdEfGh12345678"
+
+[etherscan]
+fusion = { key = "fk_canary0000000000.AbCdEfGh12345678", url = "https://explorer.example/api" }

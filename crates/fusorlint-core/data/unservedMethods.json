@@ -1,0 +1,160 @@
+{
+	"categories": {
+		"filters": {
+			"status": "rejected",
+			"replacement": "Read events from the receipts of your own transactions instead.",
+			"evidence": {
+				"tag": "docs-by-category",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		"subscriptions": {
+			"status": "rejected",
+			"replacement": "Poll with ordinary requests instead.",
+			"evidence": {
+				"tag": "docs-by-category",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		"nodeSigning": {
+			"status": "rejected",
+			"replacement": "Sign with a local account instead.",
+			"evidence": {
+				"tag": "docs-by-category",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		"accountEnumeration": {
+			"status": "rejected",
+			"replacement": "Quant's documentation names this category as rejected.",
+			"evidence": {
+				"tag": "docs-by-category",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		"mining": {
+			"status": "rejected",
+			"replacement": "Quant's documentation names this category as rejected.",
+			"evidence": {
+				"tag": "docs-by-category",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		"admin": {
+			"status": "rejected",
+			"replacement": "Quant's documentation names this category as rejected.",
+			"evidence": {
+				"tag": "docs-by-category",
+				"date": "2026-11-30",
+				"source": "Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		"logs": {
+			"status": "unlisted",
+			"replacement": "Read events from the receipts of your own transactions instead.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Absent from the list of served methods; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		"other": {
+			"status": "unlisted",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "Absent from the list of served methods; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		}
+	},
+	"methods": [
+		{
+			"name": "eth_newFilter",
+			"category": "filters"
+		},
+		{
+			"name": "eth_newBlockFilter",
+			"category": "filters"
+		},
+		{
+			"name": "eth_newPendingTransactionFilter",
+			"category": "filters"
+		},
+		{
+			"name": "eth_getFilterChanges",
+			"category": "filters"
+		},
+		{
+			"name": "eth_getFilterLogs",
+			"category": "filters"
+		},
+		{
+			"name": "eth_uninstallFilter",
+			"category": "filters"
+		},
+		{
+			"name": "eth_subscribe",
+			"category": "subscriptions"
+		},
+		{
+			"name": "eth_unsubscribe",
+			"category": "subscriptions"
+		},
+		{
+			"name": "eth_sendTransaction",
+			"category": "nodeSigning"
+		},
+		{
+			"name": "eth_sign",
+			"category": "nodeSigning"
+		},
+		{
+			"name": "eth_signTransaction",
+			"category": "nodeSigning"
+		},
+		{
+			"name": "eth_signTypedData_v4",
+			"category": "nodeSigning"
+		},
+		{
+			"name": "personal_sign",
+			"category": "nodeSigning"
+		},
+		{
+			"name": "eth_accounts",
+			"category": "accountEnumeration"
+		},
+		{
+			"name": "eth_requestAccounts",
+			"category": "accountEnumeration"
+		},
+		{
+			"name": "eth_mining",
+			"category": "mining"
+		},
+		{
+			"name": "eth_hashrate",
+			"category": "mining"
+		},
+		{
+			"name": "eth_getLogs",
+			"category": "logs"
+		}
+	],
+	"prefixes": [
+		{
+			"prefix": "admin_",
+			"category": "admin"
+		},
+		{
+			"prefix": "personal_",
+			"category": "admin"
+		}
+	],
+	"fallbackCategory": "other"
+}

@@ -1,0 +1,37 @@
+[package]
+name = "fusorlint"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme.workspace = true
+# Not released to crates.io; this line goes when a release there is decided.
+publish = false
+# These tests read the fixtures, the README and the licence files of the
+# workspace, which the package does not hold.
+exclude = [
+    "tests/cli.rs",
+    "tests/licences.rs",
+    "tests/output.rs",
+    "tests/readme.rs",
+    "tests/sample.rs",
+    "tests/snapshots/",
+]
+
+[dependencies]
+fusorlint-core = { path = "../fusorlint-core", version = "0.1.0-alpha.0" }
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde-sarif.workspace = true
+anstream.workspace = true
+anstyle.workspace = true
+
+[dev-dependencies]
+assert_cmd.workspace = true
+insta.workspace = true
+tempfile.workspace = true

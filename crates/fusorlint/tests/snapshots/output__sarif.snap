@@ -1,0 +1,513 @@
+---
+source: crates/fusorlint/tests/output.rs
+expression: sarif
+---
+{
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0.json",
+  "runs": [
+    {
+      "columnKind": "unicodeCodePoints",
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/cli/project/contracts/Helpers.sol"
+                },
+                "region": {
+                  "endColumn": 77,
+                  "endLine": 5,
+                  "startColumn": 35,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "0xcA11bde05977b3631167028862bE2a173976CA11 is the address of Multicall3, a helper contract deployed at the same address on many chains; this tool does not assume it is deployed on Fusion. Instead: Check that the contract exists on the target before relying on it, or deploy your own and take its address from configuration."
+          },
+          "ruleId": "sol/well-known-address",
+          "ruleIndex": 5
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/cli/project/foundry.toml"
+                },
+                "region": {
+                  "endColumn": 23,
+                  "endLine": 2,
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "evm_version is set to cancun, newer than paris. Quant's documentation does not say which EVM version Fusion supports, so this rule rests on an assumption of this tool: that bytecode built for a newer version may use opcodes the target lacks. Instead: Check the version against what the documentation lists, or build for paris."
+          },
+          "ruleId": "cfg/evm-version",
+          "ruleIndex": 0
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/cli/project/foundry.toml"
+                },
+                "region": {
+                  "endColumn": 36,
+                  "endLine": 3,
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "eth_rpc_url is set in this profile, so forge test and forge script run against a fork of that endpoint, pinned to fork_block_number or to the latest block. A fork needs the node to return the code, balance and storage of every account it touches, yours or not, and Quant's documentation does not list such reads in full: it lists reads of other accounts' state as filtered by account, so, by the documentation, a fork may not see every account it reads. Instead: Test against data you own, or check each fork read against the documentation."
+          },
+          "ruleId": "cfg/fork",
+          "ruleIndex": 1
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/cli/project/hardhat.config.ts"
+                },
+                "region": {
+                  "endColumn": 67,
+                  "endLine": 3,
+                  "startColumn": 16,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "networks.hardhat.forking makes the test node fork a network. A fork needs the node to return the code, balance and storage of every account it touches, yours or not, and Quant's documentation does not list such reads in full: it lists reads of other accounts' state as filtered by account, so, by the documentation, a fork may not see every account it reads. Instead: Test against data you own, or check each fork read against the documentation."
+          },
+          "ruleId": "cfg/fork",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/cli/project/src/broken.ts"
+                },
+                "region": {
+                  "endColumn": 1,
+                  "endLine": 2,
+                  "startColumn": 1,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "The file could not be parsed (Expected `}` but found `EOF`), so no other rule ran on it. Instead: Fix the syntax, or exclude the file in fusorlint.toml if it is not meant to be scanned."
+          },
+          "ruleId": "parse-error",
+          "ruleIndex": 3
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/cli/project/src/client.ts"
+                },
+                "region": {
+                  "endColumn": 84,
+                  "endLine": 5,
+                  "startColumn": 48,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "This URL holds a key-shaped text (fk_canary0000000000.…) in its path; if it is a key, its secret travels with the code to everyone who can read it. Instead: Revoke this key, then read its replacement from an environment variable on a server and send it in the X-API-Key header, as Quant's documentation describes. If it is not a key, put // fusorlint-disable-next-line ts/key-in-url on the line before it."
+          },
+          "ruleId": "ts/key-in-url",
+          "ruleIndex": 7
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/cli/project/src/client.ts"
+                },
+                "region": {
+                  "endColumn": 27,
+                  "endLine": 6,
+                  "startColumn": 12,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "`batch: { multicall }` makes viem group reads into calls to a helper contract. This finding rests on an assumption of this tool, not on a page of Quant's documentation: a multicall goes through a helper contract, and the tool does not assume that contract is deployed on the target. Instead: Send the reads one by one, or check the helper contract is deployed. viem can also run the batch without the helper contract, with `deployless: true`."
+          },
+          "ruleId": "ts/multicall",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/fixtures/cli/project/src/client.ts"
+                },
+                "region": {
+                  "endColumn": 41,
+                  "endLine": 11,
+                  "startColumn": 34,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "getLogs needs eth_getLogs, which is not among the methods that Quant's documentation lists as served. Instead: Read events from the receipts of your own transactions."
+          },
+          "ruleId": "ts/unlisted-action",
+          "ruleIndex": 13
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/DenisTime/fusorlint",
+          "name": "fusorlint",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "A compiler setting (evm_version or evmVersion) names a version newer than paris. Quant's documentation does not say which EVM version Fusion supports, so this rule rests on an assumption of this tool: that bytecode built for a newer version may use opcodes the target lacks. Check the version against what the documentation lists, or build for paris."
+              },
+              "help": {
+                "text": "A compiler setting (evm_version or evmVersion) names a version newer than paris. Quant's documentation does not say which EVM version Fusion supports, so this rule rests on an assumption of this tool: that bytecode built for a newer version may use opcodes the target lacks. Check the version against what the documentation lists, or build for paris."
+              },
+              "id": "cfg/evm-version",
+              "properties": {
+                "source": "assumption"
+              },
+              "shortDescription": {
+                "text": "The configured EVM version is newer than paris."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Fork settings make a test run read the state of accounts and contracts that are not yours: eth_rpc_url in a Foundry profile, with which forge test and forge script run against a fork of that endpoint, and forking in a Hardhat network. Quant's documentation lists reads of other accounts' state as filtered by account, so, by the documentation, a fork may not see every account it reads. Test against data you own, or check each fork read against the documentation."
+              },
+              "help": {
+                "text": "Fork settings make a test run read the state of accounts and contracts that are not yours: eth_rpc_url in a Foundry profile, with which forge test and forge script run against a fork of that endpoint, and forking in a Hardhat network. Quant's documentation lists reads of other accounts' state as filtered by account, so, by the documentation, a fork may not see every account it reads. Test against data you own, or check each fork read against the documentation."
+              },
+              "id": "cfg/fork",
+              "properties": {
+                "source": "docs: Fusion Rollup"
+              },
+              "shortDescription": {
+                "text": "The configuration forks a network."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A key-shaped text sits in foundry.toml or a Hardhat configuration. A secret in a file that is committed is exposed wherever the repository goes. Quant's documentation describes the key's form and says how to pass it; read it from the environment instead and keep it out of the file. The tool takes a text for a key when it is fk_, an ID, a dot and a secret, the ID and the secret each of at least 8 letters, digits, _ or -, and the secret holds a digit: an assumption of this tool. A text of that shape that is not a key, such as a column name, is silenced with a disable comment on the line before it. The finding shows the key's ID only, never the secret."
+              },
+              "help": {
+                "text": "A key-shaped text sits in foundry.toml or a Hardhat configuration. A secret in a file that is committed is exposed wherever the repository goes. Quant's documentation describes the key's form and says how to pass it; read it from the environment instead and keep it out of the file. The tool takes a text for a key when it is fk_, an ID, a dot and a secret, the ID and the secret each of at least 8 letters, digits, _ or -, and the secret holds a digit: an assumption of this tool. A text of that shape that is not a key, such as a column name, is silenced with a disable comment on the line before it. The finding shows the key's ID only, never the secret."
+              },
+              "id": "cfg/key-in-config",
+              "properties": {
+                "source": "docs: Authentication"
+              },
+              "shortDescription": {
+                "text": "A key-shaped string is written in a configuration file."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "The file has a syntax error or uses syntax the parser does not know, so no other rule ran on it. The other files are still checked. Fix the syntax, or exclude the file in fusorlint.toml if it is not meant to be scanned. A disable comment does not silence this rule; only \"off\" in [rules] or --no-rule parse-error does."
+              },
+              "help": {
+                "text": "The file has a syntax error or uses syntax the parser does not know, so no other rule ran on it. The other files are still checked. Fix the syntax, or exclude the file in fusorlint.toml if it is not meant to be scanned. A disable comment does not silence this rule; only \"off\" in [rules] or --no-rule parse-error does."
+              },
+              "id": "parse-error",
+              "properties": {
+                "source": "assumption"
+              },
+              "shortDescription": {
+                "text": "A file could not be parsed."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "A contract emits an event whose data is not also kept in storage that a view function or public variable can read. This is design advice resting on an assumption of this tool: log queries are not among the methods that Quant's documentation lists as served, so a client may have no way to read the event back. Keep the data in storage too, or expose a getter."
+              },
+              "help": {
+                "text": "A contract emits an event whose data is not also kept in storage that a view function or public variable can read. This is design advice resting on an assumption of this tool: log queries are not among the methods that Quant's documentation lists as served, so a client may have no way to read the event back. Keep the data in storage too, or expose a getter."
+              },
+              "id": "sol/event-without-view",
+              "properties": {
+                "source": "assumption"
+              },
+              "shortDescription": {
+                "text": "An event carries data that no view function could return."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "An address literal matches a helper contract that is deployed at the same address on many chains (Multicall3, Permit2, the deterministic deployment proxy, an ERC-4337 entry point). Quant's documentation does not list these, and this tool does not assume they are deployed. Check that the contract exists on the target before relying on it."
+              },
+              "help": {
+                "text": "An address literal matches a helper contract that is deployed at the same address on many chains (Multicall3, Permit2, the deterministic deployment proxy, an ERC-4337 entry point). Quant's documentation does not list these, and this tool does not assume they are deployed. Check that the contract exists on the target before relying on it."
+              },
+              "id": "sol/well-known-address",
+              "properties": {
+                "source": "assumption"
+              },
+              "shortDescription": {
+                "text": "The code uses the address of a well-known helper contract."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": false,
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "Reads such as getBlock, getTransaction, getTransactionReceipt, getCode, getStorageAt and getProof are listed in Quant's documentation as served only partly. By the documentation, a result may be left out when the key cannot see it: do not take a missing result as proof that it does not exist. Off by default, because nearly every project uses these reads; the finding comes once for each file."
+              },
+              "help": {
+                "text": "Reads such as getBlock, getTransaction, getTransactionReceipt, getCode, getStorageAt and getProof are listed in Quant's documentation as served only partly. By the documentation, a result may be left out when the key cannot see it: do not take a missing result as proof that it does not exist. Off by default, because nearly every project uses these reads; the finding comes once for each file."
+              },
+              "id": "ts/filtered-read",
+              "properties": {
+                "source": "docs: Fusion Rollup"
+              },
+              "shortDescription": {
+                "text": "A read that Quant's documentation lists as partly filtered."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A string or template literal holds a key-shaped text. Quant's documentation describes the key's form and how to send it; a secret written in source is wrong wherever it is used, because it travels with the code. Read it from the environment and pass it as the documentation describes. The tool takes a text for a key when it is fk_, an ID, a dot and a secret, the ID and the secret each of at least 8 letters, digits, _ or -, and the secret holds a digit: an assumption of this tool. A text of that shape that is not a key, such as a column name, is silenced with a disable comment on the line before it. The finding shows the key's ID only."
+              },
+              "help": {
+                "text": "A string or template literal holds a key-shaped text. Quant's documentation describes the key's form and how to send it; a secret written in source is wrong wherever it is used, because it travels with the code. Read it from the environment and pass it as the documentation describes. The tool takes a text for a key when it is fk_, an ID, a dot and a secret, the ID and the secret each of at least 8 letters, digits, _ or -, and the secret holds a digit: an assumption of this tool. A text of that shape that is not a key, such as a column name, is silenced with a disable comment on the line before it. The finding shows the key's ID only."
+              },
+              "id": "ts/key-in-url",
+              "properties": {
+                "source": "docs: Authentication"
+              },
+              "shortDescription": {
+                "text": "A key-shaped text is written inside a URL or string literal."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "viem multicall, the batch: { multicall: true } option and the ethers Multicall providers send batched reads through a helper contract. This rule rests on an assumption of this tool, not on a page of Quant's documentation: a multicall goes through a helper contract, and the tool does not assume that contract is deployed on the target. Send the reads one by one, or check the helper contract is deployed."
+              },
+              "help": {
+                "text": "viem multicall, the batch: { multicall: true } option and the ethers Multicall providers send batched reads through a helper contract. This rule rests on an assumption of this tool, not on a page of Quant's documentation: a multicall goes through a helper contract, and the tool does not assume that contract is deployed on the target. Send the reads one by one, or check the helper contract is deployed."
+              },
+              "id": "ts/multicall",
+              "properties": {
+                "source": "assumption"
+              },
+              "shortDescription": {
+                "text": "Multicall batching is used."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "eth_sendTransaction, the eth_sign family and eth_accounts need the node to hold your keys, and a viem wallet client with an address string as its account, or ethers provider.getSigner(), relies on that. Quant's documentation does not list these among the served methods. Sign in your own code with a local account, then send the raw transaction. Wallets in a browser (custom(window.ethereum), BrowserProvider) are left alone, and so is a client whose URL is written out as a node on this machine, such as http://127.0.0.1:8545."
+              },
+              "help": {
+                "text": "eth_sendTransaction, the eth_sign family and eth_accounts need the node to hold your keys, and a viem wallet client with an address string as its account, or ethers provider.getSigner(), relies on that. Quant's documentation does not list these among the served methods. Sign in your own code with a local account, then send the raw transaction. Wallets in a browser (custom(window.ethereum), BrowserProvider) are left alone, and so is a client whose URL is written out as a node on this machine, such as http://127.0.0.1:8545."
+              },
+              "id": "ts/node-signing",
+              "properties": {
+                "source": "docs: Fusion Rollup"
+              },
+              "shortDescription": {
+                "text": "Signing is asked of the node."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "The code passes stateOverride or blockOverrides to call, simulateContract, estimateGas or readContract. Quant's documentation says that eth_call accepts no state override and no block override, and eth_estimateGas no state override, so the documentation lists no override for these calls when they go to eth_call or eth_estimateGas. Deploy what you need to test, or run that test against a local node."
+              },
+              "help": {
+                "text": "The code passes stateOverride or blockOverrides to call, simulateContract, estimateGas or readContract. Quant's documentation says that eth_call accepts no state override and no block override, and eth_estimateGas no state override, so the documentation lists no override for these calls when they go to eth_call or eth_estimateGas. Deploy what you need to test, or run that test against a local node."
+              },
+              "id": "ts/override",
+              "properties": {
+                "source": "docs: Fusion Rollup"
+              },
+              "shortDescription": {
+                "text": "A state or block override is passed to a call."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "note"
+              },
+              "fullDescription": {
+                "text": "A viem http() transport or an ethers JsonRpcProvider receives a URL built from an environment variable whose name suggests it holds the endpoint with the key in it, or a URL into which a template or a concatenation puts a variable named as a key; a name with a part KEY, KEYS, APIKEY, SECRET or TOKEN counts as a key, not as the endpoint. A key variable given as the whole URL is not reported, and one with a public prefix is left to ts/public-env-key. The key then sits in the URL, and viem prints the URL in its error messages. Quant's documentation prefers the X-API-Key header over a key in the URL path for servers. The rule is silent in a file that imports the fusorkit package, directly or through a file it imports."
+              },
+              "help": {
+                "text": "A viem http() transport or an ethers JsonRpcProvider receives a URL built from an environment variable whose name suggests it holds the endpoint with the key in it, or a URL into which a template or a concatenation puts a variable named as a key; a name with a part KEY, KEYS, APIKEY, SECRET or TOKEN counts as a key, not as the endpoint. A key variable given as the whole URL is not reported, and one with a public prefix is left to ts/public-env-key. The key then sits in the URL, and viem prints the URL in its error messages. Quant's documentation prefers the X-API-Key header over a key in the URL path for servers. The rule is silent in a file that imports the fusorkit package, directly or through a file it imports."
+              },
+              "id": "ts/plain-http-transport",
+              "properties": {
+                "source": "docs: Authentication"
+              },
+              "shortDescription": {
+                "text": "The URL that holds the key is passed straight to the transport."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "An environment variable with the prefix NEXT_PUBLIC_, VITE_, PUBLIC_ or REACT_APP_ and a name that holds KEY reaches a transport or provider. Such variables are copied into the bundle that every visitor downloads. Quant's documentation describes the key as a secret; keep it on a server and let the browser talk to your server."
+              },
+              "help": {
+                "text": "An environment variable with the prefix NEXT_PUBLIC_, VITE_, PUBLIC_ or REACT_APP_ and a name that holds KEY reaches a transport or provider. Such variables are copied into the bundle that every visitor downloads. Quant's documentation describes the key as a secret; keep it on a server and let the browser talk to your server."
+              },
+              "id": "ts/public-env-key",
+              "properties": {
+                "source": "docs: Authentication"
+              },
+              "shortDescription": {
+                "text": "A key is read from a variable that is shipped to the browser."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "The call (for example viem getLogs, watchEvent, the create*Filter family, getFilterChanges, createAccessList, simulateCalls, or ethers getLogs, queryFilter, contract.on) needs an RPC method that is not among the methods Quant's documentation lists as served. The rule fires only when the file imports viem, ethers, Hardhat or wagmi; viem, ethers and Hardhat count one relative import away as well. Read the state another way, for example by calling a view function."
+              },
+              "help": {
+                "text": "The call (for example viem getLogs, watchEvent, the create*Filter family, getFilterChanges, createAccessList, simulateCalls, or ethers getLogs, queryFilter, contract.on) needs an RPC method that is not among the methods Quant's documentation lists as served. The rule fires only when the file imports viem, ethers, Hardhat or wagmi; viem, ethers and Hardhat count one relative import away as well. Read the state another way, for example by calling a view function."
+              },
+              "id": "ts/unlisted-action",
+              "properties": {
+                "source": "docs: Fusion Rollup"
+              },
+              "shortDescription": {
+                "text": "A library call needs a method that Quant's documentation does not list."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "error"
+              },
+              "fullDescription": {
+                "text": "A raw request (client.request({ method }), provider.send(method)) names a method as a string literal, and that method is not among the methods Quant's documentation lists as served. Methods with the prefixes anvil_, hardhat_ and evm_ are never flagged, and the methods that ask the node to sign or to give out its accounts, and wallet methods, are left to ts/node-signing. Use a listed method."
+              },
+              "help": {
+                "text": "A raw request (client.request({ method }), provider.send(method)) names a method as a string literal, and that method is not among the methods Quant's documentation lists as served. Methods with the prefixes anvil_, hardhat_ and evm_ are never flagged, and the methods that ask the node to sign or to give out its accounts, and wallet methods, are left to ts/node-signing. Use a listed method."
+              },
+              "id": "ts/unlisted-method",
+              "properties": {
+                "source": "docs: Fusion Rollup"
+              },
+              "shortDescription": {
+                "text": "A raw request names a method that Quant's documentation does not list."
+              }
+            },
+            {
+              "defaultConfiguration": {
+                "enabled": true,
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "A viem webSocket() transport or an ethers WebSocketProvider is used. This rests on an assumption of this tool: Quant's documentation gives an HTTPS address and names subscriptions as a rejected category, but it does not mention a WebSocket address. Use an HTTP transport and poll."
+              },
+              "help": {
+                "text": "A viem webSocket() transport or an ethers WebSocketProvider is used. This rests on an assumption of this tool: Quant's documentation gives an HTTPS address and names subscriptions as a rejected category, but it does not mention a WebSocket address. Use an HTTP transport and poll."
+              },
+              "id": "ts/websocket",
+              "properties": {
+                "source": "assumption"
+              },
+              "shortDescription": {
+                "text": "A WebSocket transport is used."
+              }
+            }
+          ],
+          "semanticVersion": "[version]",
+          "version": "[version]"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

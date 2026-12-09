@@ -1,0 +1,6 @@
+[profile.default]
+src = "src"
+
+[profile.ci]
+fuzz = { runs = 1000 }
+eth_rpc_url = "https://eth.example/rpc"

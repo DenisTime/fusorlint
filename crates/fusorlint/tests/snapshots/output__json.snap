@@ -1,0 +1,142 @@
+---
+source: crates/fusorlint/tests/output.rs
+expression: json
+---
+[
+  {
+    "rule": "sol/well-known-address",
+    "severity": "warning",
+    "path": "tests/fixtures/cli/project/contracts/Helpers.sol",
+    "start": {
+      "line": 5,
+      "column": 35
+    },
+    "end": {
+      "line": 5,
+      "column": 77
+    },
+    "message": "0xcA11bde05977b3631167028862bE2a173976CA11 is the address of Multicall3, a helper contract deployed at the same address on many chains; this tool does not assume it is deployed on Fusion.",
+    "instead": "Check that the contract exists on the target before relying on it, or deploy your own and take its address from configuration.",
+    "source": "assumption"
+  },
+  {
+    "rule": "cfg/evm-version",
+    "severity": "info",
+    "path": "tests/fixtures/cli/project/foundry.toml",
+    "start": {
+      "line": 2,
+      "column": 1
+    },
+    "end": {
+      "line": 2,
+      "column": 23
+    },
+    "message": "evm_version is set to cancun, newer than paris. Quant's documentation does not say which EVM version Fusion supports, so this rule rests on an assumption of this tool: that bytecode built for a newer version may use opcodes the target lacks.",
+    "instead": "Check the version against what the documentation lists, or build for paris.",
+    "source": "assumption"
+  },
+  {
+    "rule": "cfg/fork",
+    "severity": "info",
+    "path": "tests/fixtures/cli/project/foundry.toml",
+    "start": {
+      "line": 3,
+      "column": 1
+    },
+    "end": {
+      "line": 3,
+      "column": 36
+    },
+    "message": "eth_rpc_url is set in this profile, so forge test and forge script run against a fork of that endpoint, pinned to fork_block_number or to the latest block. A fork needs the node to return the code, balance and storage of every account it touches, yours or not, and Quant's documentation does not list such reads in full: it lists reads of other accounts' state as filtered by account, so, by the documentation, a fork may not see every account it reads.",
+    "instead": "Test against data you own, or check each fork read against the documentation.",
+    "source": {
+      "docs": "Fusion Rollup"
+    }
+  },
+  {
+    "rule": "cfg/fork",
+    "severity": "info",
+    "path": "tests/fixtures/cli/project/hardhat.config.ts",
+    "start": {
+      "line": 3,
+      "column": 16
+    },
+    "end": {
+      "line": 3,
+      "column": 67
+    },
+    "message": "networks.hardhat.forking makes the test node fork a network. A fork needs the node to return the code, balance and storage of every account it touches, yours or not, and Quant's documentation does not list such reads in full: it lists reads of other accounts' state as filtered by account, so, by the documentation, a fork may not see every account it reads.",
+    "instead": "Test against data you own, or check each fork read against the documentation.",
+    "source": {
+      "docs": "Fusion Rollup"
+    }
+  },
+  {
+    "rule": "parse-error",
+    "severity": "warning",
+    "path": "tests/fixtures/cli/project/src/broken.ts",
+    "start": {
+      "line": 2,
+      "column": 1
+    },
+    "end": {
+      "line": 2,
+      "column": 1
+    },
+    "message": "The file could not be parsed (Expected `}` but found `EOF`), so no other rule ran on it.",
+    "instead": "Fix the syntax, or exclude the file in fusorlint.toml if it is not meant to be scanned.",
+    "source": "assumption"
+  },
+  {
+    "rule": "ts/key-in-url",
+    "severity": "error",
+    "path": "tests/fixtures/cli/project/src/client.ts",
+    "start": {
+      "line": 5,
+      "column": 48
+    },
+    "end": {
+      "line": 5,
+      "column": 84
+    },
+    "message": "This URL holds a key-shaped text (fk_canary0000000000.…) in its path; if it is a key, its secret travels with the code to everyone who can read it.",
+    "instead": "Revoke this key, then read its replacement from an environment variable on a server and send it in the X-API-Key header, as Quant's documentation describes. If it is not a key, put // fusorlint-disable-next-line ts/key-in-url on the line before it.",
+    "source": {
+      "docs": "Authentication"
+    }
+  },
+  {
+    "rule": "ts/multicall",
+    "severity": "warning",
+    "path": "tests/fixtures/cli/project/src/client.ts",
+    "start": {
+      "line": 6,
+      "column": 12
+    },
+    "end": {
+      "line": 6,
+      "column": 27
+    },
+    "message": "`batch: { multicall }` makes viem group reads into calls to a helper contract. This finding rests on an assumption of this tool, not on a page of Quant's documentation: a multicall goes through a helper contract, and the tool does not assume that contract is deployed on the target.",
+    "instead": "Send the reads one by one, or check the helper contract is deployed. viem can also run the batch without the helper contract, with `deployless: true`.",
+    "source": "assumption"
+  },
+  {
+    "rule": "ts/unlisted-action",
+    "severity": "error",
+    "path": "tests/fixtures/cli/project/src/client.ts",
+    "start": {
+      "line": 11,
+      "column": 34
+    },
+    "end": {
+      "line": 11,
+      "column": 41
+    },
+    "message": "getLogs needs eth_getLogs, which is not among the methods that Quant's documentation lists as served.",
+    "instead": "Read events from the receipts of your own transactions.",
+    "source": {
+      "docs": "Fusion Rollup"
+    }
+  }
+]

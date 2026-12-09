@@ -1,0 +1,22 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+# A local node, not a fork of another network.
+eth_rpc_url = "http://localhost:8545"
+
+[profile.ci]
+fuzz = { runs = 1000 }
+eth_rpc_url = "https://rpc.example"
+
+[profile.mainnet]
+# This profile forks another network on purpose; it is never used for the rollup.
+# fusorlint-disable-next-line cfg/fork
+eth_rpc_url = "https://rpc.example/mainnet"
+
+[rpc_endpoints]
+local = "http://localhost:8545"
+rollup = "https://rpc.example/rpc/fk_canary0000000000.AbCdEfGh12345678"

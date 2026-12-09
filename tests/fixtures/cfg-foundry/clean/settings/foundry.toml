@@ -1,0 +1,26 @@
+# Named endpoints alone fork nothing.
+[profile.default]
+src = "src"
+evm_version = "paris"
+# The key's shape without a digit in the secret, and placeholders.
+libs = ["fk_order_items.customer_id", "fk_XXXXXXXX.XXXXXXXX", "fk_your-key-id.your-secret-here"]
+
+[profile.old]
+evm_version = "London"
+
+# A block number without a URL in the same profile.
+[profile.pinned]
+fork_block_number = 19000000
+
+# Versions this tool does not know are left alone.
+[profile.unknown]
+evm_version = "future"
+
+[rpc_endpoints]
+mainnet = "${MAINNET_RPC_URL}"
+fusion = "https://gateway.example/rpc/${FUSION_KEY_ID}.${FUSION_SECRET}"
+shortsecret = "https://gateway.example/rpc/fk_canary0000000000.AbCd"
+inword = "myfk_canary0000000000.AbCdEfGh12345678"
+# Escaped, and still without a digit in the secret, or too short.
+masked = "fk_XXXXXXXX.\u0058XXXXXXX"
+short = "fk_canary0000000000.\u0041bCd"

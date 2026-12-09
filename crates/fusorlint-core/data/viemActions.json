@@ -1,0 +1,622 @@
+{
+	"actions": [
+		{
+			"action": "getBalance",
+			"needs": [["eth_getBalance"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getBlockNumber",
+			"needs": [["eth_blockNumber"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getTransactionCount",
+			"needs": [["eth_getTransactionCount"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "estimateGas",
+			"needs": [["eth_estimateGas"]],
+			"works": "yes",
+			"note": "If an estimate is refused for an address that has never sent a transaction, pass gas explicitly when sending. Given a local account object, viem first prepares the request as it does for a send, and so reads the pending nonce as well; given only the account's address, it sends eth_estimateGas alone.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "estimateFeesPerGas",
+			"needs": [["eth_getBlockByNumber", "eth_maxPriorityFeePerGas"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "estimateMaxPriorityFeePerGas",
+			"needs": [["eth_maxPriorityFeePerGas"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getGasPrice",
+			"needs": [["eth_gasPrice"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "prepareTransactionRequest",
+			"needs": [
+				[
+					"eth_getTransactionCount",
+					"eth_getBlockByNumber",
+					"eth_maxPriorityFeePerGas",
+					"eth_estimateGas"
+				]
+			],
+			"works": "yes",
+			"note": "viem first tries eth_fillTransaction, once per client, and then falls back to these methods. If the pending nonce or the gas estimate is refused for an address that has never sent a transaction, pass nonce or gas explicitly.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "sendTransaction",
+			"needs": [
+				[
+					"eth_getTransactionCount",
+					"eth_getBlockByNumber",
+					"eth_maxPriorityFeePerGas",
+					"eth_estimateGas",
+					"eth_sendRawTransaction"
+				]
+			],
+			"works": "yes",
+			"note": "With a local account. If the pending nonce or the gas estimate is refused for an address that has never sent a transaction, pass nonce or gas explicitly.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "sendRawTransaction",
+			"needs": [["eth_sendRawTransaction"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "writeContract",
+			"needs": [
+				[
+					"eth_getTransactionCount",
+					"eth_getBlockByNumber",
+					"eth_maxPriorityFeePerGas",
+					"eth_estimateGas",
+					"eth_sendRawTransaction"
+				]
+			],
+			"works": "yes",
+			"note": "With a local account. If the pending nonce or the gas estimate is refused for an address that has never sent a transaction, pass nonce or gas explicitly.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "deployContract",
+			"needs": [
+				[
+					"eth_getTransactionCount",
+					"eth_getBlockByNumber",
+					"eth_maxPriorityFeePerGas",
+					"eth_estimateGas",
+					"eth_sendRawTransaction"
+				]
+			],
+			"works": "yes",
+			"note": "With a local account. If the pending nonce or the gas estimate is refused for an address that has never sent a transaction, pass nonce or gas explicitly.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "watchBlockNumber",
+			"needs": [["eth_blockNumber"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getChainId",
+			"needs": [["eth_chainId"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getFeeHistory",
+			"needs": [["eth_feeHistory"]],
+			"works": "yes",
+			"note": "",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getBlock",
+			"needs": [["eth_getBlockByNumber"], ["eth_getBlockByHash"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getTransaction",
+			"needs": [
+				["eth_getTransactionByHash"],
+				["eth_getTransactionByBlockHashAndIndex"],
+				["eth_getTransactionByBlockNumberAndIndex"]
+			],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers. The sender-and-nonce form has a row of its own.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getTransaction (sender and nonce)",
+			"needs": [["eth_getTransactionBySenderAndNonce"]],
+			"works": "no",
+			"note": "eth_getTransactionBySenderAndNonce is not in the documented list; look the transaction up by its hash.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getTransactionReceipt",
+			"needs": [["eth_getTransactionReceipt"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers. A receipt that seems not to exist may be one that your key is not allowed to see.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "waitForTransactionReceipt",
+			"needs": [["eth_getTransactionReceipt", "eth_blockNumber", "eth_getTransactionByHash"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers. For a hash your key cannot see, it runs to viem's timeout if the gateway answers as for an unknown hash, and ends with the gateway's error if it answers with one; this package handles both.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "call",
+			"needs": [["eth_call"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "readContract",
+			"needs": [["eth_call"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "simulateContract",
+			"needs": [["eth_call"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers. A state or block override is refused locally.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "multicall",
+			"needs": [["eth_call"]],
+			"works": "unknown",
+			"note": "The chain definition names no multicall3 contract, so viem throws before any request; this package declares none.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "sendTransaction (JSON-RPC account)",
+			"needs": [["eth_chainId", "eth_sendTransaction"]],
+			"works": "no",
+			"note": "By the documentation, the gateway does not sign; pass a local account object, not an address.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getLogs",
+			"needs": [["eth_getLogs"]],
+			"works": "no",
+			"note": "eth_getLogs is not in the documented list; read events from the receipts of your own transactions.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getContractEvents",
+			"needs": [["eth_getLogs"]],
+			"works": "no",
+			"note": "eth_getLogs is not in the documented list; read events from the receipts of your own transactions.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "watchEvent",
+			"needs": [["eth_getLogs"], ["eth_newFilter", "eth_getFilterChanges", "eth_uninstallFilter"]],
+			"works": "no",
+			"note": "With fusionActions() it throws at once. Called from viem/actions it delivers no logs and, without an onError callback, reports nothing while it keeps polling.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "watchContractEvent",
+			"needs": [["eth_getLogs"], ["eth_newFilter", "eth_getFilterChanges", "eth_uninstallFilter"]],
+			"works": "no",
+			"note": "With fusionActions() it throws at once. Called from viem/actions it delivers no logs and, without an onError callback, reports nothing while it keeps polling.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "watchBlocks",
+			"needs": [["eth_getBlockByNumber"]],
+			"works": "partly",
+			"note": "Polls eth_getBlockByNumber, which is permissioned as for getBlock.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getProof",
+			"needs": [["eth_getProof"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getCode",
+			"needs": [["eth_getCode"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getStorageAt",
+			"needs": [["eth_getStorageAt"]],
+			"works": "partly",
+			"note": "Permissioned: Quant's documentation says for which accounts and contracts it answers.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "createAccessList",
+			"needs": [["eth_createAccessList"]],
+			"works": "no",
+			"note": "eth_createAccessList is not in the documented list.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "call (stateOverride)",
+			"needs": [["eth_call"]],
+			"works": "no",
+			"note": "By the documentation, eth_call accepts no state or block override; the transport refuses one locally.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "signMessage (JSON-RPC account)",
+			"needs": [["personal_sign"]],
+			"works": "no",
+			"note": "By the documentation, the gateway does not sign; a local account signs offline.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "signTypedData (JSON-RPC account)",
+			"needs": [["eth_signTypedData_v4"]],
+			"works": "no",
+			"note": "By the documentation, the gateway does not sign; a local account signs offline.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getAddresses (JSON-RPC account)",
+			"needs": [["eth_accounts"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects account enumeration; with a local account viem answers without a request.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "createEventFilter",
+			"needs": [["eth_newFilter"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects the filter methods.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "createContractEventFilter",
+			"needs": [["eth_newFilter"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects the filter methods.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "createBlockFilter",
+			"needs": [["eth_newBlockFilter"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects the filter methods.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "createPendingTransactionFilter",
+			"needs": [["eth_newPendingTransactionFilter"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects the filter methods.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getFilterChanges",
+			"needs": [["eth_getFilterChanges"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects the filter methods.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getFilterLogs",
+			"needs": [["eth_getFilterLogs"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects the filter methods.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "uninstallFilter",
+			"needs": [["eth_uninstallFilter"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects the filter methods.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "watchPendingTransactions",
+			"needs": [["eth_newPendingTransactionFilter", "eth_getFilterChanges", "eth_uninstallFilter"]],
+			"works": "no",
+			"note": "By the documentation, the gateway rejects the filter methods.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getBlockTransactionCount",
+			"needs": [["eth_getBlockTransactionCountByNumber"], ["eth_getBlockTransactionCountByHash"]],
+			"works": "no",
+			"note": "Neither method is in the documented list.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "simulateCalls",
+			"needs": [["eth_simulateV1"]],
+			"works": "no",
+			"note": "eth_simulateV1 is not in the documented list.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "simulateBlocks",
+			"needs": [["eth_simulateV1"]],
+			"works": "no",
+			"note": "eth_simulateV1 is not in the documented list.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "verifyMessage",
+			"needs": [["eth_call"], ["eth_getCode", "eth_call"]],
+			"works": "unknown",
+			"note": "The action asks the chain through eth_call, and this package cannot tell from the documentation whether that call is answered; for an ordinary account use viem's offline verifyMessage utility, which sends no request.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "verifyTypedData",
+			"needs": [["eth_call"], ["eth_getCode", "eth_call"]],
+			"works": "unknown",
+			"note": "The action asks the chain through eth_call, and this package cannot tell from the documentation whether that call is answered; for an ordinary account use viem's offline verifyTypedData utility, which sends no request.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "getEnsAddress",
+			"needs": [["eth_call"]],
+			"works": "unknown",
+			"note": "The chain definition names no ENS contracts, so viem throws before any request; the same holds for every other ENS action.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		},
+		{
+			"action": "mine",
+			"needs": [["anvil_mine"], ["hardhat_mine"], ["evm_mine"]],
+			"works": "no",
+			"note": "Only a local test node serves it; the same holds for every other test action.",
+			"evidence": {
+				"tag": "docs",
+				"date": "2026-11-30",
+				"source": "viem 2.58.8 source code for the methods each action calls; Quant documentation (docs.overledger.dev): Fusion Rollup"
+			}
+		}
+	]
+}

@@ -1,0 +1,11 @@
+[profile.default]
+src = "src"
+
+[rpc_endpoints]
+# Written with an escape, so only the decoded value holds the key.
+fusion = "https://gateway.example/rpc/fk_canary0000000000.\u0041bCdEfGh12345678"
+# Written plainly: found once, at the key itself.
+plain = "https://gateway.example/rpc/fk_canary0000000000.AbCdEfGh12345678"
+# Split over a line-ending backslash.
+split = """https://gateway.example/rpc/fk_canary0000000000.AbCd\
+           EfGh12345678"""

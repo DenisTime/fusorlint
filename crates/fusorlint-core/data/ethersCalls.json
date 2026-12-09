@@ -1,0 +1,10 @@
+{
+	"calls": [
+		{ "receiver": "provider", "name": "getLogs", "needs": "eth_getLogs", "instead": "Read events from the receipts of your own transactions.", "source": "assumption" },
+		{ "receiver": "contract", "name": "queryFilter", "needs": "eth_getLogs", "instead": "Read events from the receipts of your own transactions.", "source": "assumption" },
+		{ "receiver": "any", "name": "on", "needs": "A subscription to contract events or to a log filter needs a log query or a filter, neither of which is among the methods the documentation lists as served.", "instead": "Poll with ordinary requests instead of listening for events.", "events_only": true, "source": "assumption" },
+		{ "receiver": "any", "name": "once", "needs": "A subscription to contract events or to a log filter needs a log query or a filter, neither of which is among the methods the documentation lists as served.", "instead": "Poll with ordinary requests instead of listening for events.", "events_only": true, "source": "assumption" },
+		{ "receiver": "provider", "name": "getSigner", "needs": "eth_accounts", "instead": "Sign with a local account (a Wallet built from a private key).", "source": "assumption" },
+		{ "receiver": "provider", "name": "send", "needs": "the method named in the first argument", "instead": "Check that the method is among those the documentation lists as served.", "source": "assumption" }
+	]
+}
