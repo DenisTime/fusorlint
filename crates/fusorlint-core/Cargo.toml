@@ -9,8 +9,6 @@ description.workspace = true
 keywords.workspace = true
 categories.workspace = true
 readme.workspace = true
-# Not released to crates.io; this line goes when a release there is decided.
-publish = false
 # The unit tests read tests/fixtures of the workspace, which the package does not
 # hold: run them from a checkout of the repository.
 

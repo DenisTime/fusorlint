@@ -10,17 +10,6 @@ fn workspace() -> PathBuf {
 }
 
 #[test]
-fn neither_crate_is_published() {
-    for krate in ["crates/fusorlint", "crates/fusorlint-core"] {
-        let manifest = std::fs::read_to_string(workspace().join(krate).join("Cargo.toml")).unwrap();
-        assert!(
-            manifest.lines().any(|l| l.trim() == "publish = false"),
-            "{krate}/Cargo.toml"
-        );
-    }
-}
-
-#[test]
 fn each_crate_holds_a_copy_of_both_licence_files() {
     for krate in ["crates/fusorlint", "crates/fusorlint-core"] {
         for name in ["LICENSE-MIT", "LICENSE-APACHE"] {

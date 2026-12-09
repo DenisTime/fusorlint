@@ -9,8 +9,6 @@ description.workspace = true
 keywords.workspace = true
 categories.workspace = true
 readme.workspace = true
-# Not released to crates.io; this line goes when a release there is decided.
-publish = false
 # These tests read the fixtures, the README and the licence files of the
 # workspace, which the package does not hold.
 exclude = [
